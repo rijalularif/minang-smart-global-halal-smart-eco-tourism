@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinangSmart Global | Minang Heritage & Halal Smart-Eco Tourism</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Playfair Display, Noto Sans Arabic, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#0B2B26',
+                        emeraldForest: '#163832',
+                        emeraldSage: '#235347',
+                        goldVernacular: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        woodWarm: '#5C3A21',
+                        creamAlabaster: '#FAF8F5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'Noto Sans Arabic', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle patterns and 360 viewer drag simulation */
+        .minang-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .panorama-viewport {
+            cursor: grab;
+            user-select: none;
+            overflow: hidden;
+            position: relative;
+        }
+        .panorama-viewport:active {
+            cursor: grabbing;
+        }
+        .panorama-image {
+            transition: transform 0.08s ease-out;
+            will-change: transform;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #D4AF37;
+            border: 3px solid #0B2B26;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="bg-creamAlabaster text-slate-800 font-sans antialiased selection:bg-goldVernacular selection:text-emeraldDeep">
+
+    <!-- Top Utility Bar: Language & Currency Switcher + Institutional Credibility -->
+    <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md text-white border-b border-goldVernacular/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldVernacular to-amber-600 flex items-center justify-center text-emeraldDeep shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom SVG Gonjong Minangkabau Roof Icon -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12C5 12 7 5 9 3C10 7 11 10 12 10C13 10 14 7 15 3C17 5 19 12 22 12"/>
+                            <path d="M4 12V20H20V12"/>
+                            <path d="M10 20V15H14V20"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-white block leading-none">
+                            MinangSmart <span class="text-goldVernacular">Global</span>
+                        </span>
+                        <span class="text-[11px] text-emerald-200 tracking-wider uppercase block mt-0.5" data-i18n="brand_tagline">
+                            Halal & Smart-Eco Tourism
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navigation Links (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-emerald-100">
+                    <a href="#experience" class="hover:text-goldVernacular transition-colors" data-i18n="nav_experience">Curated Heritage</a>
+                    <a href="#journey-builder" class="hover:text-goldVernacular transition-colors" data-i18n="nav_builder">Journey Calculator</a>
+                    <a href="#trust-standards" class="hover:text-goldVernacular transition-colors" data-i18n="nav_standards">Halal & Safety Audit</a>
+                </nav>
+
+                <!-- Global Controls: Language & Currency -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Language Selector -->
+                    <div class="relative flex items-center bg-emeraldForest border border-emeraldSage rounded-xl px-2.5 py-1.5">
+                        <i data-lucide="globe" class="w-4 h-4 text-goldVernacular me-1.5"></i>
+                        <select id="language-selector" aria-label="Select Language" class="bg-transparent text-xs sm:text-sm font-medium text-white focus:outline-none cursor-pointer pr-1">
+                            <option value="en" class="bg-emeraldDeep text-white">🇬🇧 English (EN)</option>
+                            <option value="ms" class="bg-emeraldDeep text-white">🇲🇾 Bahasa Melayu (MY)</option>
+                            <option value="ar" class="bg-emeraldDeep text-white">🇦🇪 العربية (AR)</option>
+                            <option value="ja" class="bg-emeraldDeep text-white">🇯🇵 日本語 (JA)</option>
+                        </select>
+                    </div>
+
+                    <!-- Currency Selector -->
+                    <div class="relative flex items-center bg-emeraldForest border border-emeraldSage rounded-xl px-2.5 py-1.5">
+                        <i data-lucide="coins" class="w-4 h-4 text-goldVernacular me-1.5"></i>
+                        <select id="currency-selector" aria-label="Select Currency" class="bg-transparent text-xs sm:text-sm font-semibold text-goldLight focus:outline-none cursor-pointer">
+                            <option value="USD" class="bg-emeraldDeep text-white">USD ($)</option>
+                            <option value="MYR" class="bg-emeraldDeep text-white">MYR (RM)</option>
+                            <option value="AED" class="bg-emeraldDeep text-white">AED (د.إ)</option>
+                            <option value="JPY" class="bg-emeraldDeep text-white">JPY (¥)</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick Video Consult Button -->
+                    <button onclick="openConsultModal()" class="hidden sm:inline-flex items-center gap-1.5 bg-goldVernacular hover:bg-amber-400 text-emeraldDeep font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition-all shadow-md">
+                        <i data-lucide="video" class="w-4 h-4"></i>
+                        <span data-i18n="btn_consult_top">15-Min Video Consult</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-emeraldDeep text-white overflow-hidden minang-pattern">
+        <!-- Ambient Background Image with Rich Gradient Overlay (Real Photo: Istano Basa Pagaruyung) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Istano_Rajo_Basa_Pagaruyung.jpg" 
+                 onerror="this.src='https://placehold.co/1920x1080/0B2B26/D4AF37?text=Istano+Basa+Pagaruyung+%26+Kerinci+Highlands'"
+                 alt="Istano Basa Pagaruyung West Sumatra" 
+                 class="w-full h-full object-cover opacity-35 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-emeraldDeep/85 via-emeraldDeep/75 to-emeraldDeep"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column: Value Proposition -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Institutional Synergy Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldForest/90 border border-goldVernacular/40 text-goldLight text-xs sm:text-sm font-medium shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-goldVernacular animate-pulse"></span>
+                        <span data-i18n="hero_badge">Certified Halal Compliance • Geo-Safety Audited • Sumatra & Kerinci</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white" data-i18n="hero_title">
+                        Sacred Heritage, Vernacular Eco-Architecture & Verified Halal Luxury.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+                        Experience bespoke private journeys across West Sumatra, the Bonjol Equator Line, and the Kerinci Highlands—curated with regulatory halal assurance and civil-engineered eco-safety standards.
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#journey-builder" class="inline-flex items-center justify-center gap-2 bg-goldVernacular hover:bg-amber-400 text-emeraldDeep font-bold px-6 py-3.5 rounded-2xl shadow-xl shadow-black/25 transition-all transform hover:-translate-y-0.5 text-sm sm:text-base">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                            <span data-i18n="hero_cta_build">Build Your Own Journey</span>
+                        </a>
+
+                        <button onclick="openVRModal('rumah-gadang')" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold px-6 py-3.5 rounded-2xl transition-all text-sm sm:text-base">
+                            <span class="w-7 h-7 rounded-full bg-goldVernacular/20 text-goldVernacular flex items-center justify-center">
+                                <i data-lucide="view" class="w-4 h-4"></i>
+                            </span>
+                            <span data-i18n="hero_cta_vr">360° Virtual Reality Preview</span>
+                        </button>
+                    </div>
+
+                    <!-- Mini Key Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-serif font-bold text-goldVernacular">100%</p>
+                            <p class="text-xs text-emerald-200" data-i18n="stat_halal">Verified Halal Chain</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-serif font-bold text-goldVernacular">PUPR-Std</p>
+                            <p class="text-xs text-emerald-200" data-i18n="stat_safety">Route & Seismic Audited</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-serif font-bold text-goldVernacular">24/7</p>
+                            <p class="text-xs text-emerald-200" data-i18n="stat_concierge">Multilingual Concierge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive 360° Destination Preview Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-emeraldForest/90 backdrop-blur-md border border-goldVernacular/40 rounded-3xl p-5 shadow-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-goldVernacular flex items-center gap-1.5">
+                        <!-- Preview Thumbnail with Play Overlay (Real Photo: Istano Basa Pagaruyung) -->
+                        <div onclick="openVRModal('rumah-gadang')" class="relative rounded-2xl overflow-hidden aspect-[4/3] group cursor-pointer border border-white/10">
+                            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Istano_Rajo_Basa_Pagaruyung.jpg" 
+                                 onerror="this.src='https://placehold.co/800x600/163832/D4AF37?text=360+Istano+Basa+Pagaruyung+Virtual+Tour'"
+                                 alt="Istano Basa Pagaruyung Vernacular Architecture" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep via-black/25 to-transparent"></div>
+                            
+                            <!-- Real Location Authenticity Pill -->
+                            <div class="absolute top-3 left-3 bg-black/65 backdrop-blur-md text-goldLight text-[10px] font-semibold px-2.5 py-1 rounded-full border border-goldVernacular/40 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-goldVernacular"></i>
+                                <span>Foto Asli: Istano Basa Pagaruyung, Sumbar</span>
+                            </div>
+
+                            <!-- Center 360 Badge -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-goldVernacular/95 text-emeraldDeep flex flex-col items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                                    <i data-lucide="rotate-3d" class="w-6 h-6"></i>
+                                    <span class="text-[10px] font-extrabold">360°</span>
+                                </div>
+                            </div>
+
+                            <div class="absolute bottom-3 left-3 right-3 text-white">
+                                <p class="font-serif font-bold text-lg" data-i18n="vr_spot_1">Istano Basa Pagaruyung Timber Architecture</p>
+                                <p class="text-xs text-emerald-200" data-i18n="vr_tap_hint">Click to explore interactive panoramic view</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Spot Switchers -->
+                        <div class="grid grid-cols-3 gap-2 mt-3">
+                            <button onclick="openVRModal('rumah-gadang')" class="p-2 rounded-xl bg-emeraldDeep/80 hover:bg-goldVernacular hover:text-emeraldDeep text-left transition-colors border border-white/10">
+                                <p class="text-[11px] font-bold truncate" data-i18n="spot_btn_1">Pagaruyung</p>
+                                <p class="text-[10px] opacity-75 truncate">Eco-Architecture</p>
+                            </button>
+                            <button onclick="openVRModal('bonjol-equator')" class="p-2 rounded-xl bg-emeraldDeep/80 hover:bg-goldVernacular hover:text-emeraldDeep text-left transition-colors border border-white/10">
+                                <p class="text-[11px] font-bold truncate" data-i18n="spot_btn_2">Bonjol Equator</p>
+                                <p class="text-[10px] opacity-75 truncate">Kab. Pasaman</p>
+                            </button>
+                            <button onclick="openVRModal('lake-kerinci')" class="p-2 rounded-xl bg-emeraldDeep/80 hover:bg-goldVernacular hover:text-emeraldDeep text-left transition-colors border border-white/10">
+                                <p class="text-[11px] font-bold truncate" data-i18n="spot_btn_3">Danau Kerinci</p>
+                                <p class="text-[10px] opacity-75 truncate">Kab. Kerinci</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST & CREDIBILITY BADGES SECTION (Institutional Curation) -->
+    <section id="trust-standards" class="relative -mt-8 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-slate-100 gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldSage" data-i18n="trust_eyebrow">Institutional Quality Assurance</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-emeraldDeep" data-i18n="trust_title">Verified Standards & Transparency Badges</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-emerald-50 text-emeraldSage px-3 py-1.5 rounded-full border border-emerald-200">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                    <span data-i18n="trust_audited_tag">Audited Supply Chain & Route Safety</span>
+                </span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Badge 1: Halal Compliance -->
+                <div class="p-4 rounded-2xl bg-creamAlabaster border border-amber-200/60 hover:border-goldVernacular transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldVernacular flex items-center justify-center mb-3 shadow-sm">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-emeraldDeep text-sm sm:text-base mb-1" data-i18n="badge1_title">Verified Halal Compliance</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="badge1_desc">
+                        Every culinary partner, prayer facility, and hotel is audited under strict religious compliance standards from Pasaman & West Sumatra.
+                    </p>
+                </div>
+
+                <!-- Badge 2: Infrastructure & Seismic Safety -->
+                <div class="p-4 rounded-2xl bg-creamAlabaster border border-amber-200/60 hover:border-goldVernacular transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldVernacular flex items-center justify-center mb-3 shadow-sm">
+                        <i data-lucide="hard-hat" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-emeraldDeep text-sm sm:text-base mb-1" data-i18n="badge2_title">Infrastructure & Geo-Safety Audit</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="badge2_desc">
+                        Highland routes, heritage timber structures, and Kerinci eco-trails are mapped and safety-verified by civil engineering specialists.
+                    </p>
+                </div>
+
+                <!-- Badge 3: 24/7 Emergency & Multilingual Escort -->
+                <div class="p-4 rounded-2xl bg-creamAlabaster border border-amber-200/60 hover:border-goldVernacular transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldVernacular flex items-center justify-center mb-3 shadow-sm">
+                        <i data-lucide="headset" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-emeraldDeep text-sm sm:text-base mb-1" data-i18n="badge3_title">24/7 Multilingual Escort & GPS</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="badge3_desc">
+                        Certified HPI guides fluent in Arabic, Japanese, English, and Malay with real-time family itinerary tracking.
+                    </p>
+                </div>
+
+                <!-- Badge 4: Encrypted Global Payment -->
+                <div class="p-4 rounded-2xl bg-creamAlabaster border border-amber-200/60 hover:border-goldVernacular transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldVernacular flex items-center justify-center mb-3 shadow-sm">
+                        <i data-lucide="lock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-emeraldDeep text-sm sm:text-base mb-1" data-i18n="badge4_title">Encrypted Global Escrow</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed" data-i18n="badge4_desc">
+                        PCI-DSS encrypted international checkout in MYR, AED, JPY, and USD with flexible rescheduling guarantee.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURATED PILLARS (3 Regional Synergies) -->
+    <section id="experience" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-woodWarm" data-i18n="pillars_eyebrow">Three Regional Pillars</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-emeraldDeep mt-1 mb-3" data-i18n="pillars_title">Curated Across Sumatra's Cultural & Ecological Spine</h2>
+            <p class="text-sm sm:text-base text-slate-600" data-i18n="pillars_subtitle">
+                Connecting Islamic historical trails in Pasaman, diplomatic Minangkabau hospitality, and sustainable eco-architecture in the Kerinci valley.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+            <!-- Card 1: Tugu Khatulistiwa Bonjol, Kab. Pasaman -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow border border-slate-200/70 flex flex-col">
+                <div class="relative h-56 overflow-hidden group">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tugu_khatulistiwa_Bonjol.jpg" 
+                         onerror="this.src='https://placehold.co/800x500/163832/F3E5AB?text=Tugu+Khatulistiwa+Bonjol+Pasaman'"
+                         alt="Tugu Khatulistiwa Bonjol Kabupaten Pasaman" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-emeraldDeep/90 text-goldVernacular text-xs font-semibold px-3 py-1 rounded-full">
+                        Kab. Pasaman • Bonjol 0°
+                    </span>
+                    <span class="absolute bottom-2.5 left-3 right-3 text-[11px] text-white/95 font-medium flex items-center gap-1">
+                        <i data-lucide="camera" class="w-3.5 h-3.5 text-goldVernacular shrink-0"></i>
+                        <span>Foto Asli: Tugu Khatulistiwa Bonjol, Kab. Pasaman</span>
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2" data-i18n="card1_title">Verified Halal Gastronomy & Equator Trail</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="card1_desc">
+                            Trace Islamic civilization history in Bonjol, stand directly on the 0° Equator monument, and savor authentic royal Minang cuisine with certified halal provenance.
+                        </p>
+                    </div>
+                    <button onclick="openVRModal('bonjol-equator')" class="text-sm font-bold text-emeraldSage hover:text-woodWarm inline-flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span data-i18n="card_vr_link">Inspect in 360° VR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Istano Basa Pagaruyung, West Sumatra -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow border border-slate-200/70 flex flex-col">
+                <div class="relative h-56 overflow-hidden group">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mahligai_Istano_Basa_Pagaruyung.jpg" 
+                         onerror="this.src='https://placehold.co/800x500/5C3A21/F3E5AB?text=Istano+Basa+Pagaruyung+Sumbar'"
+                         alt="Istano Basa Pagaruyung Sumatera Barat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-woodWarm/95 text-goldLight text-xs font-semibold px-3 py-1 rounded-full">
+                        Sumatera Barat Heritage
+                    </span>
+                    <span class="absolute bottom-2.5 left-3 right-3 text-[11px] text-white/95 font-medium flex items-center gap-1">
+                        <i data-lucide="camera" class="w-3.5 h-3.5 text-goldVernacular shrink-0"></i>
+                        <span>Foto Asli: Istano Basa Pagaruyung, Tanah Datar</span>
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2" data-i18n="card2_title">Vernacular Seismic-Safe Eco-Architecture</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="card2_desc">
+                            Guided architectural walkthroughs of centuries-old nail-free Rumah Gadang timber joinery, sustainable spatial planning, and private Makan Bajamba royal dining.
+                        </p>
+                    </div>
+                    <button onclick="openVRModal('rumah-gadang')" class="text-sm font-bold text-emeraldSage hover:text-woodWarm inline-flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span data-i18n="card_vr_link">Inspect in 360° VR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: Danau Kerinci & Gunung Kerinci, Kab. Kerinci -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow border border-slate-200/70 flex flex-col">
+                <div class="relative h-56 overflow-hidden group">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Danau_Kerinci_dari_Bukit_Kayangan.jpg" 
+                         onerror="this.src='https://placehold.co/800x500/0B2B26/D4AF37?text=Danau+Kerinci+%26+TNKS+Kab.+Kerinci'"
+                         alt="Danau Kerinci dari Bukit Kayangan Kabupaten Kerinci" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <span class="absolute top-3 left-3 bg-emeraldDeep/90 text-goldVernacular text-xs font-semibold px-3 py-1 rounded-full">
+                        Kab. Kerinci • TNKS
+                    </span>
+                    <span class="absolute bottom-2.5 left-3 right-3 text-[11px] text-white/95 font-medium flex items-center gap-1">
+                        <i data-lucide="camera" class="w-3.5 h-3.5 text-goldVernacular shrink-0"></i>
+                        <span>Foto Asli: Danau Kerinci & TNKS, Kab. Kerinci</span>
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-emeraldDeep mb-2" data-i18n="card3_title">Kerinci Highlands & Volcanic Lake Sanctuary</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="card3_desc">
+                            Explore UNESCO-listed Kerinci Seblat buffer zones, misty tea plantations, and serene volcanic lakes along civil-engineered, safety-audited eco-routes.
+                        </p>
+                    </div>
+                    <button onclick="openVRModal('lake-kerinci')" class="text-sm font-bold text-emeraldSage hover:text-woodWarm inline-flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                        <span data-i18n="card_vr_link">Inspect in 360° VR</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE JOURNEY CALCULATOR ("BUILD YOUR OWN JOURNEY") -->
+    <section id="journey-builder" class="py-16 bg-emeraldDeep text-white minang-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-goldVernacular" data-i18n="calc_eyebrow">Interactive Personalization</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1 mb-3" data-i18n="calc_title">Build Your Own Journey Calculator</h2>
+                <p class="text-sm sm:text-base text-emerald-100/85" data-i18n="calc_subtitle">
+                    Customize your duration, thematic focus, accommodation tier, and group size. Instant pricing converts automatically into your local currency.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Controls Panel (7 Cols) -->
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-7">
+                    
+                    <!-- Step 1: Duration & Travelers -->
+                    <div class="grid sm:grid-cols-2 gap-6 pb-6 border-b border-slate-100">
+                        <!-- Duration Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="duration-slider" class="text-sm font-bold text-emeraldDeep flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-woodWarm"></i>
+                                    <span data-i18n="calc_duration_label">Trip Duration</span>
+                                </label>
+                                <span class="px-3 py-1 rounded-full bg-emeraldDeep text-goldVernacular text-xs font-bold">
+                                    <span id="duration-display">5</span> <span data-i18n="calc_days_unit">Days</span>
+                                </span>
+                            </div>
+                            <input type="range" id="duration-slider" min="3" max="12" value="5" class="w-full my-2">
+                            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+                                <span>3 Days</span>
+                                <span>7 Days</span>
+                                <span>12 Days</span>
+                            </div>
+                        </div>
+
+                        <!-- Travelers Counter -->
+                        <div>
+                            <label class="text-sm font-bold text-emeraldDeep flex items-center gap-1.5 mb-2">
+                                <i data-lucide="users" class="w-4 h-4 text-woodWarm"></i>
+                                <span data-i18n="calc_guests_label">Private Group Size</span>
+                            </label>
+                            <div class="flex items-center justify-between bg-creamAlabaster border border-slate-200 rounded-2xl p-2">
+                                <button type="button" onclick="adjustGuests(-1)" class="w-10 h-10 rounded-xl bg-white hover:bg-emeraldDeep hover:text-white text-emeraldDeep font-bold shadow-sm transition-colors flex items-center justify-center">
+                                    <i data-lucide="minus" class="w-4 h-4"></i>
+                                </button>
+                                <div class="text-center">
+                                    <span id="guests-display" class="text-lg font-extrabold text-emeraldDeep">2</span>
+                                    <span class="text-xs text-slate-500 block" data-i18n="calc_guests_unit">Travelers</span>
+                                </div>
+                                <button type="button" onclick="adjustGuests(1)" class="w-10 h-10 rounded-xl bg-white hover:bg-emeraldDeep hover:text-white text-emeraldDeep font-bold shadow-sm transition-colors flex items-center justify-center">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Thematic Focus (Multi-select Checkboxes) -->
+                    <div class="pb-6 border-b border-slate-100">
+                        <label class="text-sm font-bold text-emeraldDeep flex items-center gap-1.5 mb-3">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-woodWarm"></i>
+                            <span data-i18n="calc_focus_label">Select Thematic Focus (Multi-Select)</span>
+                        </label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <!-- Focus 1: Halal Gastronomy -->
+                            <label class="cursor-pointer relative">
+                                <input type="checkbox" class="focus-checkbox peer sr-only" value="halal" data-cost="45" checked>
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emeraldDeep peer-checked:bg-emerald-50/70 transition-all h-full">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <i data-lucide="utensils" class="w-5 h-5 text-emeraldSage"></i>
+                                        <span class="w-4 h-4 rounded-full border border-slate-300 peer-checked:bg-emeraldDeep"></span>
+                                    </div>
+                                    <p class="text-xs font-bold text-emeraldDeep" data-i18n="focus_halal">Verified Halal Gastronomy</p>
+                                    <p class="text-[11px] text-slate-500 mt-1" data-i18n="focus_halal_sub">Makan Bajamba & Pasaman Islamic Trail</p>
+                                </div>
+                            </label>
+
+                            <!-- Focus 2: Eco-Architecture -->
+                            <label class="cursor-pointer relative">
+                                <input type="checkbox" class="focus-checkbox peer sr-only" value="arch" data-cost="55" checked>
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emeraldDeep peer-checked:bg-emerald-50/70 transition-all h-full">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <i data-lucide="landmark" class="w-5 h-5 text-woodWarm"></i>
+                                        <span class="w-4 h-4 rounded-full border border-slate-300"></span>
+                                    </div>
+                                    <p class="text-xs font-bold text-emeraldDeep" data-i18n="focus_arch">Rumah Gadang Eco-Architecture</p>
+                                    <p class="text-[11px] text-slate-500 mt-1" data-i18n="focus_arch_sub">Seismic Timber Engineering & Craft</p>
+                                </div>
+                            </label>
+
+                            <!-- Focus 3: Kerinci Nature & TNKS -->
+                            <label class="cursor-pointer relative">
+                                <input type="checkbox" class="focus-checkbox peer sr-only" value="nature" data-cost="65">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emeraldDeep peer-checked:bg-emerald-50/70 transition-all h-full">
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <i data-lucide="trees" class="w-5 h-5 text-emerald-700"></i>
+                                        <span class="w-4 h-4 rounded-full border border-slate-300"></span>
+                                    </div>
+                                    <p class="text-xs font-bold text-emeraldDeep" data-i18n="focus_nature">Nature & TNKS Kerinci</p>
+                                    <p class="text-[11px] text-slate-500 mt-1" data-i18n="focus_nature_sub">Volcanic Lake, Tea Highland & Eco-Trails</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Accommodation Tier -->
+                    <div>
+                        <label class="text-sm font-bold text-emeraldDeep flex items-center gap-1.5 mb-3">
+                            <i data-lucide="bed-double" class="w-4 h-4 text-woodWarm"></i>
+                            <span data-i18n="calc_accom_label">Accommodation Comfort Tier (100% Halal Certified)</span>
+                        </label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="accom-tier" class="accom-radio peer sr-only" value="boutique" data-rate="140">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-goldVernacular peer-checked:bg-amber-50/50 transition-all">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Tier 01</span>
+                                    <p class="text-sm font-bold text-emeraldDeep mt-0.5" data-i18n="tier_boutique">Boutique Heritage</p>
+                                    <p class="text-[11px] text-slate-500 mt-1" data-i18n="tier_boutique_sub">Curated cultural lodge & private prayer kit</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="accom-tier" class="accom-radio peer sr-only" value="resort" data-rate="240" checked>
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-goldVernacular peer-checked:bg-amber-50/50 transition-all">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Most Popular</span>
+                                    <p class="text-sm font-bold text-emeraldDeep mt-0.5" data-i18n="tier_resort">Luxury Eco-Resort</p>
+                                    <p class="text-[11px] text-slate-500 mt-1" data-i18n="tier_resort_sub">Highland panoramic villa & private SUV</p>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="accom-tier" class="accom-radio peer sr-only" value="royal" data-rate="420">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-goldVernacular peer-checked:bg-amber-50/50 transition-all">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-woodWarm">VIP Bespoke</span>
+                                    <p class="text-sm font-bold text-emeraldDeep mt-0.5" data-i18n="tier_royal">Private Royal Villa</p>
+                                    <p class="text-[11px] text-slate-500 mt-1" data-i18n="tier_royal_sub">Exclusive estate, private chef & diplomatic escort</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Quotation & Checkout Summary Card (5 Cols) -->
+                <div class="lg:col-span-5 bg-emeraldForest border border-goldVernacular/40 rounded-3xl p-6 sm:p-8 shadow-2xl sticky top-24">
+                    <div class="flex items-center justify-between pb-4 border-b border-white/15">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-goldVernacular font-semibold" data-i18n="quote_eyebrow">Real-Time Estimate</span>
+                            <h3 class="font-serif text-xl font-bold text-white" data-i18n="quote_title">Bespoke Itinerary Summary</h3>
+                        </div>
+                        <span id="active-currency-pill" class="px-3 py-1 rounded-xl bg-goldVernacular text-emeraldDeep font-extrabold text-xs">
+                            USD
+                        </span>
+                    </div>
+
+                    <!-- Dynamic Breakdown List -->
+                    <div class="py-5 space-y-3 text-sm border-b border-white/15">
+                        <div class="flex justify-between text-emerald-100">
+                            <span id="summary-accom-text">Luxury Eco-Resort (5 Days × 2 Pax)</span>
+                            <span id="cost-accom" class="font-semibold text-white">$2,400</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-100">
+                            <span id="summary-focus-text">Curated Thematic Modules (2 Selected)</span>
+                            <span id="cost-focus" class="font-semibold text-white">$1,000</span>
+                        </div>
+                        <div class="flex justify-between text-emerald-100">
+                            <span data-i18n="quote_halal_audit">Halal Compliance, Geo-Safety & HPI Guide</span>
+                            <span id="cost-service" class="font-semibold text-emerald-300" data-i18n="quote_included">Included</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Price Display -->
+                    <div class="py-5">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-sm text-emerald-200" data-i18n="quote_total_label">Total Estimated Package</span>
+                            <div class="text-right">
+                                <span id="total-price-display" class="text-3xl sm:text-4xl font-serif font-bold text-goldVernacular block">
+                                    $3,400
+                                </span>
+                                <span id="per-person-display" class="text-xs text-emerald-200">
+                                    ($1,700 / person)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons: Instant Booking & 15-Min Video Consult -->
+                    <div class="space-y-3 pt-2">
+                        <button onclick="openBookingModal()" class="w-full py-3.5 px-5 rounded-2xl bg-goldVernacular hover:bg-amber-400 text-emeraldDeep font-bold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            <span data-i18n="btn_instant_book">Instant Encrypted Reservation</span>
+                        </button>
+
+                        <button onclick="openConsultModal()" class="w-full py-3 px-5 rounded-2xl bg-emeraldDeep hover:bg-emeraldDeep/80 border border-goldVernacular/50 text-goldLight font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="video" class="w-4 h-4 text-goldVernacular"></i>
+                            <span data-i18n="btn_video_consult">Schedule 15-Min Live Video Consultation</span>
+                        </button>
+                    </div>
+
+                    <p class="text-[11px] text-emerald-200/80 text-center mt-4 flex items-center justify-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-goldVernacular"></i>
+                        <span data-i18n="quote_guarantee">100% Refundable Deposit • Zero Hidden Fees</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <span class="font-serif font-bold text-xl text-white">MinangSmart <span class="text-goldVernacular">Global</span></span>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="footer_about">
+                        Global Halal & Smart-Eco Tourism Consultancy bridging Pasaman Islamic Heritage, West Sumatra Diplomacy, and Kerinci Sustainable Architecture.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3" data-i18n="footer_hubs">Regional Curation Hubs</h4>
+                    <ul class="text-xs space-y-2 text-slate-400">
+                        <li>• Padang Diplomatic & International Desk (West Sumatra)</li>
+                        <li>• Bonjol Equator & Halal Compliance Desk (Pasaman)</li>
+                        <li>• Kerinci Highlands & Geo-Safety Desk (Kab. Kerinci)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-3" data-i18n="footer_markets">Target Global Markets</h4>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-emerald-300">🇲🇾 Kuala Lumpur</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-amber-300">🇦🇪 Dubai / Abu Dhabi</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-rose-300">🇯🇵 Tokyo / Osaka</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 MinangSmart Global — Service Marketing Management Prototype.</p>
+                <p>PCI-DSS Secured • Halal Certified • Eco-Safety Audited</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: INTERACTIVE 360° VIRTUAL REALITY VIEWER                      -->
+    <!-- ===================================================================== -->
+    <div id="vr-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-emeraldDeep border border-goldVernacular/40 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-emeraldForest border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-full bg-goldVernacular text-emeraldDeep flex items-center justify-center">
+                        <i data-lucide="rotate-3d" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                        <h3 id="vr-modal-title" class="font-serif font-bold text-white text-base sm:text-lg">Rumah Gadang 360° Interior</h3>
+                        <p id="vr-modal-loc" class="text-xs text-goldLight">West Sumatra Vernacular Heritage</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('vr-modal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Draggable Panoramic Canvas -->
+            <div id="panorama-container" class="panorama-viewport h-80 sm:h-[430px] bg-black">
+                <img id="panorama-img" 
+                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Istano_Rajo_Basa_Pagaruyung.jpg" 
+                     onerror="this.src='https://placehold.co/1600x700/163832/D4AF37?text=360+Panoramic+Simulation'"
+                     alt="360 Panorama" 
+                     class="panorama-image w-[165%] max-w-none h-full object-cover" 
+                     style="transform: translateX(-15%);">
+                
+                <!-- Interactive Hotspot & Compass Bearing Overlay -->
+                <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                    <div class="bg-black/70 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5">
+                        <i data-lucide="move-horizontal" class="w-4 h-4 text-goldVernacular"></i>
+                        <span>Drag horizontally or use buttons to pan 360°</span>
+                    </div>
+                    <div class="bg-emeraldDeep/85 backdrop-blur-md text-goldLight text-xs font-mono px-3 py-1.5 rounded-full border border-goldVernacular/40 flex items-center gap-1.5">
+                        <i data-lucide="compass" class="w-3.5 h-3.5 text-goldVernacular"></i>
+                        <span id="vr-compass-bearing">HDG 142° SE • 360° VIEW</span>
+                    </div>
+                </div>
+
+                <!-- Technical Audit Note Overlay -->
+                <div id="vr-audit-note" class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-lg bg-emeraldDeep/92 backdrop-blur-md border border-goldVernacular/50 p-4 rounded-2xl text-white shadow-xl">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <p id="vr-curator-unit" class="text-[11px] font-bold uppercase tracking-wider text-goldVernacular">Kurasi: Kantor Gubernur Sumbar & PUPR</p>
+                        <span class="text-[10px] bg-goldVernacular/20 text-goldLight px-2 py-0.5 rounded-full border border-goldVernacular/30">Real Site Audit</span>
+                    </div>
+                    <p id="vr-modal-desc" class="text-xs text-emerald-100 leading-relaxed">
+                        Constructed using mortise-and-tenon timber joints resting on river stones—engineered to absorb seismic waves without iron nails.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Destination Switcher & Pan Controls -->
+            <div class="px-6 py-4 bg-emeraldForest flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchVRSpot('rumah-gadang')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emeraldDeep text-white hover:bg-goldVernacular hover:text-emeraldDeep transition-colors border border-white/15">
+                        1. Istano Basa Pagaruyung
+                    </button>
+                    <button onclick="switchVRSpot('bonjol-equator')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emeraldDeep text-white hover:bg-goldVernacular hover:text-emeraldDeep transition-colors border border-white/15">
+                        2. Tugu Khatulistiwa Bonjol (0°)
+                    </button>
+                    <button onclick="switchVRSpot('lake-kerinci')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emeraldDeep text-white hover:bg-goldVernacular hover:text-emeraldDeep transition-colors border border-white/15">
+                        3. Danau Kerinci
+                    </button>
+                    <button onclick="switchVRSpot('mount-kerinci')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emeraldDeep text-white hover:bg-goldVernacular hover:text-emeraldDeep transition-colors border border-white/15">
+                        4. Gunung Kerinci (3.805 mdpl)
+                    </button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="panVR(-8)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white" title="Pan Left">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="panVR(8)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white" title="Pan Right">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: INSTANT ENCRYPTED RESERVATION SIMULATION                     -->
+    <!-- ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-emeraldDeep text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-goldVernacular"></i>
+                    <h3 class="font-serif font-bold text-lg">Encrypted Global Reservation</h3>
+                </div>
+                <button onclick="closeModal('booking-modal')" class="text-white/70 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+                <div class="bg-creamAlabaster p-4 rounded-2xl border border-amber-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-slate-500">Selected Bespoke Package</p>
+                        <p id="modal-booking-summary" class="text-sm font-bold text-emeraldDeep">5 Days • 2 Travelers • Luxury Eco-Resort</p>
+                    </div>
+                    <span id="modal-booking-price" class="text-lg font-serif font-bold text-woodWarm">$3,400</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Lead Traveler Full Name</label>
+                    <input type="text" required placeholder="e.g., Ahmad Zulkifli / Kenji Sato / Tariq Al-Mansoor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep">
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                        <input type="email" required placeholder="traveler@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Arrival Date</label>
+                        <input type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Guide Language Preference</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep">
+                        <option>English (Certified HPI Guide)</option>
+                        <option>Bahasa Melayu (Cultural Specialist)</option>
+                        <option>Arabic / العربية (Middle East Hospitality Specialist)</option>
+                        <option>Japanese / 日本語 (Eco-Architecture Specialist)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-emeraldDeep hover:bg-emeraldForest text-goldVernacular font-bold text-sm shadow-lg transition-all">
+                    Confirm & Generate Pro-Forma Itinerary
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: 15-MIN LIVE VIDEO CONSULTATION SCHEDULER                     -->
+    <!-- ===================================================================== -->
+    <div id="consult-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-emeraldForest text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="video" class="w-5 h-5 text-goldVernacular"></i>
+                    <h3 class="font-serif font-bold text-lg">15-Min Live Video Consultation</h3>
+                </div>
+                <button onclick="closeModal('consult-modal')" class="text-white/70 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleConsultSubmit(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Overcome distance uncertainty—meet our travel curation desk face-to-face via encrypted video call to verify halal standards, route safety, and family needs before paying.
+                </p>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Country / Timezone</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep">
+                        <option>🇲🇾 Malaysia (GMT+8 - Kuala Lumpur)</option>
+                        <option>🇦🇪 United Arab Emirates (GMT+4 - Dubai)</option>
+                        <option>🇯🇵 Japan (GMT+9 - Tokyo)</option>
+                        <option>🌐 Other International Timezone</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Zoom Contact</label>
+                    <input type="text" required placeholder="+60 / +971 / +81 ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-2xl bg-goldVernacular hover:bg-amber-400 text-emeraldDeep font-bold text-sm shadow-md transition-all">
+                    Book Free 15-Min Video Session
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Non-Blocking Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-emeraldDeep text-white border border-goldVernacular px-5 py-4 rounded-2xl shadow-2xl flex items-start gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-goldVernacular shrink-0 mt-0.5"></i>
+        <div>
+            <p id="toast-title" class="text-sm font-bold text-goldVernacular">Success</p>
+            <p id="toast-message" class="text-xs text-emerald-100 mt-0.5 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: MULTILINGUAL ENGINE, CURRENCY CONVERTER, CALCULATOR & 360 VR -->
+    <script type="text/plain" id="reference-multilang-data">
+        // Reference data retained for future localization work.
+        lucide.createIcons();
+
+        // 1. MULTILINGUAL DICTIONARY (EN, MS, AR, JA)
+        const translations = {
+            en: {
+                brand_tagline: "Halal & Smart-Eco Tourism",
+                nav_experience: "Curated Heritage",
+                nav_builder: "Journey Calculator",
+                nav_standards: "Halal & Safety Audit",
+                btn_consult_top: "15-Min Video Consult",
+                hero_badge: "Certified Halal Compliance • Geo-Safety Audited • Sumatra & Kerinci",
+                hero_title: "Sacred Heritage, Vernacular Eco-Architecture & Verified Halal Luxury.",
+                hero_subtitle: "Experience bespoke private journeys across West Sumatra, the Bonjol Equator Line, and the Kerinci Highlands—curated with regulatory halal assurance and civil-engineered eco-safety standards.",
+                hero_cta_build: "Build Your Own Journey",
+                hero_cta_vr: "360° Virtual Reality Preview",
+                stat_halal: "Verified Halal Chain",
+                stat_safety: "Route & Seismic Audited",
+                stat_concierge: "Multilingual Concierge",
+                vr_card_label: "Interactive 360° Preview",
+                vr_spot_1: "Rumah Gadang Nail-Free Timber Architecture",
+                vr_tap_hint: "Click to explore interactive panoramic view",
+                trust_eyebrow: "Institutional Quality Assurance",
+                trust_title: "Verified Standards & Transparency Badges",
+                trust_audited_tag: "Audited Supply Chain & Route Safety",
+                badge1_title: "Verified Halal Compliance",
+                badge1_desc: "Every culinary partner, prayer facility, and hotel is audited under strict religious compliance standards from Pasaman & West Sumatra.",
+                badge2_title: "Infrastructure & Geo-Safety Audit",
+                badge2_desc: "Highland routes, heritage timber structures, and Kerinci eco-trails are mapped and safety-verified by civil engineering specialists.",
+                badge3_title: "24/7 Multilingual Escort & GPS",
+                badge3_desc: "Certified HPI guides fluent in Arabic, Japanese, English, and Malay with real-time family itinerary tracking.",
+                badge4_title: "Encrypted Global Escrow",
+                badge4_desc: "PCI-DSS encrypted international checkout in MYR, AED, JPY, and USD with flexible rescheduling guarantee.",
+                pillars_eyebrow: "Three Regional Pillars",
+                pillars_title: "Curated Across Sumatra's Cultural & Ecological Spine",
+                pillars_subtitle: "Connecting Islamic historical trails in Pasaman, diplomatic Minangkabau hospitality, and sustainable eco-architecture in the Kerinci valley.",
+                card1_title: "Verified Halal Gastronomy & Equator Trail",
+                card1_desc: "Trace Islamic civilization history in Bonjol, stand directly on the 0° Equator monument, and savor authentic royal Minang cuisine with certified halal provenance.",
+                card2_title: "Vernacular Seismic-Safe Eco-Architecture",
+                card2_desc: "Guided architectural walkthroughs of centuries-old nail-free Rumah Gadang timber joinery, sustainable spatial planning, and private Makan Bajamba royal dining.",
+                card3_title: "Kerinci Highlands & Volcanic Lake Sanctuary",
+                card3_desc: "Explore UNESCO-listed Kerinci Seblat buffer zones, misty tea plantations, and serene volcanic lakes along civil-engineered, safety-audited eco-routes.",
+                card_vr_link: "Inspect in 360° VR",
+                calc_eyebrow: "Interactive Personalization",
+                calc_title: "Build Your Own Journey Calculator",
+                calc_subtitle: "Customize your duration, thematic focus, accommodation tier, and group size. Instant pricing converts automatically into your local currency.",
+                calc_duration_label: "Trip Duration",
+                calc_days_unit: "Days",
+                calc_guests_label: "Private Group Size",
+                calc_guests_unit: "Travelers",
+                calc_focus_label: "Select Thematic Focus (Multi-Select)",
+                focus_halal: "Verified Halal Gastronomy",
+                focus_halal_sub: "Makan Bajamba & Pasaman Islamic Trail",
+                focus_arch: "Rumah Gadang Eco-Architecture",
+                focus_arch_sub: "Seismic Timber Engineering & Craft",
+                focus_nature: "Nature & TNKS Kerinci",
+                focus_nature_sub: "Volcanic Lake, Tea Highland & Eco-Trails",
+                calc_accom_label: "Accommodation Comfort Tier (100% Halal Certified)",
+                tier_boutique: "Boutique Heritage",
+                tier_boutique_sub: "Curated cultural lodge & private prayer kit",
+                tier_resort: "Luxury Eco-Resort",
+                tier_resort_sub: "Highland panoramic villa & private SUV",
+                tier_royal: "Private Royal Villa",
+                tier_royal_sub: "Exclusive estate, private chef & diplomatic escort",
+                quote_eyebrow: "Real-Time Estimate",
+                quote_title: "Bespoke Itinerary Summary",
+                quote_halal_audit: "Halal Compliance, Geo-Safety & HPI Guide",
+                quote_included: "Included",
+                quote_total_label: "Total Estimated Package",
+                btn_instant_book: "Instant Encrypted Reservation",
+                btn_video_consult: "Schedule 15-Min Live Video Consultation",
+                quote_guarantee: "100% Refundable Deposit • Zero Hidden Fees"
+            },
+            ms: {
+                brand_tagline: "Pelancongan Halal & Eko-Pintar",
+                nav_experience: "Warisan Terkurasi",
+                nav_builder: "Kalkulator Perjalanan",
+                nav_standards: "Audit Halal & Keselamatan",
+                btn_consult_top: "Konsultasi Video 15-Minit",
+                hero_badge: "Pematuhan Halal Diperakui • Audit Keselamatan Laluan • Sumatera & Kerinci",
+                hero_title: "Warisan Agung, Eko-Seni Bina Vernakular & Kemewahan Halal Terjamin.",
+                hero_subtitle: "Nikmati percutian peribadi eksklusif merentasi Sumatera Barat, Garisan Khatulistiwa Bonjol, dan Tanah Tinggi Kerinci dengan jaminan halal serta keselamatan infrastruktur.",
+                hero_cta_build: "Bina Rancangan Perjalanan Anda",
+                hero_cta_vr: "Pratinjau Realiti Maya 360°",
+                stat_halal: "Rantaian Halal Diperakui",
+                stat_safety: "Audit Laluan & Seismik",
+                stat_concierge: "Bantuan Pelbagai Bahasa",
+                vr_card_label: "Pratinjau Interaktif 360°",
+                vr_spot_1: "Seni Bina Kayu Tanpa Paku Rumah Gadang",
+                vr_tap_hint: "Klik untuk meneroka paparan panoramik interaktif",
+                trust_eyebrow: "Jaminan Kualiti Institusi",
+                trust_title: "Lencana Ketelusan & Piawaian Diperakui",
+                trust_audited_tag: "Rantaian Bekalan & Keselamatan Diaudit",
+                badge1_title: "Pematuhan Halal Diperakui",
+                badge1_desc: "Setiap rakan kulinari, ruang solat dan hotel diaudit mengikut piawaian pematuhan halal yang ketat dari Pasaman & Sumatera Barat.",
+                badge2_title: "Audit Infrastruktur & Geo-Keselamatan",
+                badge2_desc: "Laluan tanah tinggi, bangunan warisan kayu, dan denai eko-Kerinci dipetakan serta disahkan selamat oleh pakar kejuruteraan awam.",
+                badge3_title: "Pengiring Pelbagai Bahasa 24/7",
+                badge3_desc: "Pemandu pelancong bertauliah HPI fasih berbahasa Melayu, Arab, Jepun, dan Inggeris dengan penjejakan jadual masa nyata.",
+                badge4_title: "Pembayaran Global Terenkripsi",
+                badge4_desc: "Gerbang pembayaran antarabangsa selamat dalam MYR, AED, JPY, dan USD dengan jaminan penjadualan semula yang fleksibel.",
+                pillars_eyebrow: "Tiga Teras Wilayah",
+                pillars_title: "Terkurasi Merentasi Tulang Belakang Budaya & Ekologi Sumatera",
+                pillars_subtitle: "Menghubungkan jejak sejarah Islam di Pasaman, hospitaliti Minangkabau, dan seni bina lestari di lembah Kerinci.",
+                card1_title: "Gastronomi Halal & Jejak Khatulistiwa Bonjol",
+                card1_desc: "Telusuri sejarah tamadun Islam di Bonjol, berdiri tepat di monumen Khatulistiwa 0°, dan nikmati sajian asli Minang yang dijamin halal.",
+                card2_title: "Eko-Seni Bina Vernakular Tahan Gempa",
+                card2_desc: "Lawatan berpandu seni bina kayu Rumah Gadang tanpa paku berusia ratusan tahun serta jamuan adat eksklusif Makan Bajamba.",
+                card3_title: "Tanah Tinggi Kerinci & Santuari Tasik Vulkanik",
+                card3_desc: "Terokai zon penampan UNESCO Kerinci Seblat, ladang teh berkabus, dan tasik vulkanik di sepanjang laluan eko yang diaudit keselamatannya.",
+                card_vr_link: "Lihat dalam VR 360°",
+                calc_eyebrow: "Personalisasi Interaktif",
+                calc_title: "Kalkulator Bina Perjalanan Anda",
+                calc_subtitle: "Sesuaikan tempoh hari, fokus minat, tahap penginapan dan jumlah peserta. Anggaran harga ditukar secara automatik ke mata wang pilihan anda.",
+                calc_duration_label: "Tempoh Percutian",
+                calc_days_unit: "Hari",
+                calc_guests_label: "Saiz Kumpulan Peribadi",
+                calc_guests_unit: "Peserta",
+                calc_focus_label: "Pilih Fokus Minat (Boleh Pilih Lebih Satu)",
+                focus_halal: "Gastronomi Halal Diperakui",
+                focus_halal_sub: "Makan Bajamba & Jejak Islam Pasaman",
+                focus_arch: "Eko-Seni Bina Rumah Gadang",
+                focus_arch_sub: "Kejuruteraan Kayu Tahan Gempa",
+                focus_nature: "Alam Semula Jadi & TNKS Kerinci",
+                focus_nature_sub: "Tasik Vulkanik, Ladang Teh & Eko-Denai",
+                calc_accom_label: "Tahap Keselesaan Penginapan (100% Halal)",
+                tier_boutique: "Warisan Butik",
+                tier_boutique_sub: "Penginapan budaya terkurasi & kit solat peribadi",
+                tier_resort: "Eko-Resort Mewah",
+                tier_resort_sub: "Vila panoramik tanah tinggi & SUV peribadi",
+                tier_royal: "Vila Diraja Peribadi",
+                tier_royal_sub: "Kediaman eksklusif, cef peribadi & pengiring VIP",
+                quote_eyebrow: "Anggaran Masa Nyata",
+                quote_title: "Ringkasan Pakej Pilihan Anda",
+                quote_halal_audit: "Pematuhan Halal, Geo-Keselamatan & Pemandu HPI",
+                quote_included: "Termasuk",
+                quote_total_label: "Jumlah Anggaran Keseluruhan",
+                btn_instant_book: "Tempahan Segera Terenkripsi",
+                btn_video_consult: "Jadualkan Konsultasi Video 15-Minit",
+                quote_guarantee: "Deposit Boleh Dikembalikan 100% • Tiada Caj Tersembunyi"
+            },
+            ar: {
+                brand_tagline: "السياحة الحلال والبيئية الذكية",
+                nav_experience: "التراث المختار",
+                nav_builder: "حاسبة الرحلة",
+                nav_standards: "اعتماد الحلال والسلامة",
+                btn_consult_top: "استشارة فيديو 15 دقيقة",
+                hero_badge: "امتثال حلال معتمد • تدقيق السلامة الهندسية • سومطرة وكيرينسي",
+                hero_title: "تراث عريق، عمارة بيئية مستدامة، وفخامة حلال موثوقة.",
+                hero_subtitle: "استمتع برحلات خاصة مصممة خصيصاً عبر غرب سومطرة وخط الاستواء في بونجول ومرتفعات كيرينسي مع ضمان الحلال ومعايير السلامة الهندسية.",
+                hero_cta_build: "صمم رحلتك الخاصة الآن",
+                hero_cta_vr: "جولة افتراضية 360 درجة",
+                stat_halal: "سلسلة إمداد حلال 100%",
+                stat_safety: "مسارات مدققة هندسياً",
+                stat_concierge: "مرافقة متعددة اللغات",
+                vr_card_label: "معاينة تفاعلية 360 درجة",
+                vr_spot_1: "عمارة روماه غادانغ الخشبية بدون مسامير",
+                vr_tap_hint: "انقر لاستكشاف العرض البانورامي التفاعلي",
+                trust_eyebrow: "ضمان الجودة المؤسسية",
+                trust_title: "شارات الشفافية والمعايير المعتمدة",
+                trust_audited_tag: "سلسلة إمداد ومسارات آمنة مدققة",
+                badge1_title: "امتثال حلال موثق ومعتمد",
+                badge1_desc: "يتم تدقيق كل مطعم ومرفق صلاة وفندق وفق معايير الامتثال الشرعي الصارمة في باسامان وغرب سومطرة.",
+                badge2_title: "تدقيق البنية التحتية والسلامة الجيولوجية",
+                badge2_desc: "يتم فحص الطرق الجبلية والمباني التراثية ومسارات كيرينسي البيئية واعتماد سلامتها من قبل مختصي الهندسة المدنية.",
+                badge3_title: "مرافقة باللغة العربية على مدار الساعة",
+                badge3_desc: "مرشدون سياحيون معتمدون يتحدثون العربية بطلاقة مع تتبع مباشر لجدول الرحلة لضمان راحة العائلة.",
+                badge4_title: "دفع دولي مشفر وآمن",
+                badge4_desc: "بوابة دفع دولية مشفرة بالدرهم الإماراتي والدولار والرينغيت والين مع ضمان مرونة تغيير المواعيد.",
+                pillars_eyebrow: "ثلاث ركائز إقليمية",
+                pillars_title: "تجارب مختارة عبر القلب الثقافي والبيئي لسومطرة",
+                pillars_subtitle: "نربط بين مسارات التاريخ الإسلامي في باسامان، وكرم الضيافة المينانغكاباو، والعمارة البيئية المستدامة في وادي كيرينسي.",
+                card1_title: "المأكولات الحلال ومسار خط الاستواء",
+                card1_desc: "تتبع تاريخ الحضارة الإسلامية في بونجول، وقف مباشرة على نصب خط الاستواء 0°، وتذوق المأكولات الملكية الحلال.",
+                card2_title: "العمارة البيئية المقاومة للزلازل",
+                card2_desc: "جولات معمارية في قصور روماه غادانغ الخشبية الخالية من المسامير مع مأدبة عشاء تقليدية خاصة للعائلات.",
+                card3_title: "مرتفعات كيرينسي ومحمية البحيرة البركانية",
+                card3_desc: "استكشف المناطق المحيطة بمنتزه كيرينسي سيبلاط المدرج في اليونسكو ومزارع الشاي الخضراء عبر مسارات آمنة.",
+                card_vr_link: "استكشف بتقنية 360°",
+                calc_eyebrow: "تخصيص تفاعلي فوري",
+                calc_title: "حاسبة تصميم رحلتك الخاصة",
+                calc_subtitle: "حدد مدة الرحلة، الاهتمامات، مستوى الإقامة الفاخرة، وعدد المسافرين ليتم حساب التكلفة فوراً بعملتك المحلية.",
+                calc_duration_label: "مدة الرحلة",
+                calc_days_unit: "أيام",
+                calc_guests_label: "حجم المجموعة الخاصة",
+                calc_guests_unit: "مسافرين",
+                calc_focus_label: "اختر محاور الاهتمام (اختيار متعدد)",
+                focus_halal: "فن الطهي الحلال المعتمد",
+                focus_halal_sub: "مأدبة باجامبا ومسار باسامان الإسلامي",
+                focus_arch: "العمارة البيئية روماه غادانغ",
+                focus_arch_sub: "هندسة الأخشاب المقاومة للزلازل",
+                focus_nature: "الطبيعة ومحمية كيرينسي",
+                focus_nature_sub: "البحيرة البركانية ومزارع الشاي",
+                calc_accom_label: "مستوى الإقامة الفاخرة (حلال 100%)",
+                tier_boutique: "نُزل تراثي بوتيكي",
+                tier_boutique_sub: "إقامة ثقافية راقية مع مستلزمات الصلاة",
+                tier_resort: "منتجع بيئي فاخر",
+                tier_resort_sub: "فيلا بانورامية مرتفعة وسيارة دفع رباعي خاصة",
+                tier_royal: "فيلا ملكية خاصة",
+                tier_royal_sub: "خصوصية تامة، طاهٍ خاص ومرافقة دبلوماسية",
+                quote_eyebrow: "تقدير فوري للتكلفة",
+                quote_title: "ملخص برنامجك السياحي المخصص",
+                quote_halal_audit: "اعتماد الحلال، السلامة الهندسية ومرشد عربي",
+                quote_included: "مشمول",
+                quote_total_label: "إجمالي التكلفة التقديرية",
+                btn_instant_book: "حجز فوري مشفر وآمن",
+                btn_video_consult: "احجز استشارة فيديو مباشرة (15 دقيقة)",
+                quote_guarantee: "استرداد كامل للعربون • بدون رسوم خفية"
+            },
+            ja: {
+                brand_tagline: "ハラール＆スマートエコ・ツーリズム",
+                nav_experience: "厳選された遺産",
+                nav_builder: "旅程シミュレーター",
+                nav_standards: "ハラール・安全監査",
+                btn_consult_top: "15分オンライン相談",
+                hero_badge: "認証ハラール準拠 • インフラ安全監査済 • 西スマトラ＆クリンチ",
+                hero_title: "神聖な伝統建築、持続可能なエコ体験、そして確かな安心の旅。",
+                hero_subtitle: "西スマトラ、ボンジョル赤道直下、そしてクリンチ高原を巡る完全オーダーメイドのプライベートツアー。厳格なハラール基準と土木工学に基づく安全監査をクリアしたルートをご案内します。",
+                hero_cta_build: "オリジナル旅程を作成する",
+                hero_cta_vr: "360°バーチャル体験",
+                stat_halal: "ハラール認証チェーン",
+                stat_safety: "ルート・耐震安全監査済",
+                stat_concierge: "日本語・多言語対応",
+                vr_card_label: "インタラクティブ 360° プレビュー",
+                vr_spot_1: "釘を一本も使わない伝統木造建築「ルマ・ガダン」",
+                vr_tap_hint: "クリックして360度パノラマビューを体験",
+                trust_eyebrow: "公的専門知見に基づく品質保証",
+                trust_title: "透明性と安全基準の認証バッジ",
+                trust_audited_tag: "サプライチェーン・経路安全監査済",
+                badge1_title: "厳格なハラール準拠認証",
+                badge1_desc: "パサマンおよび西スマトラの基準に基づき、すべての飲食店・礼拝施設・宿泊施設のハラール適合性を監査しています。",
+                badge2_title: "インフラ・防災安全監査",
+                badge2_desc: "山岳ルート、伝統木造建築、クリンチ自然歩道は土木・空間計画の専門家による安全評価を実施済みです。",
+                badge3_title: "24時間日本語ガイド＆GPS見守り",
+                badge3_desc: "日本語堪能な公認ガイド（HPI）が同行し、時間厳守と清潔・快適な移動を徹底します。",
+                badge4_title: "暗号化国際決済エスクロー",
+                badge4_desc: "日本円（JPY）・USD・MYR・AEDでの安全な暗号化決済と柔軟な日程変更保証に対応しています。",
+                pillars_eyebrow: "3つの地域シナジー",
+                pillars_title: "スマトラの文化と生態系を結ぶ厳選ルート",
+                pillars_subtitle: "パサマンの歴史遺産、ミナンカバウの伝統建築、そしてクリンチ渓谷の持続可能な自然環境を一つの旅に統合しました。",
+                card1_title: "認証ハラール美食と赤道モニュメント",
+                card1_desc: "ボンジョルで北緯0度の赤道ラインに立ち、厳格に管理された伝統の王宮料理と歴史文化を堪能します。",
+                card2_title: "免震構造を持つ伝統エコ建築「ルマ・ガダン」",
+                card2_desc: "釘を使わずに組まれた数世紀前の木造建築の構造解説と、伝統的なおもてなし料理「マカン・バジャンバ」を体験。",
+                card3_title: "クリンチ高原と火山湖エコサンクチュアリ",
+                card3_desc: "ユネスコ世界遺産クリンチ・スブラット国立公園緩衝地帯の茶畑と神秘的な火山湖を、安全監査済みルートで巡ります。",
+                card_vr_link: "360° VRで視察する",
+                calc_eyebrow: "インタラクティブ見積もり",
+                calc_title: "オーダーメイド旅程シミュレーター",
+                calc_subtitle: "日数、テーマ、宿泊グレード、人数を選択すると、日本円を含む現地通貨で即座に概算費用を算出します。",
+                calc_duration_label: "旅行日数",
+                calc_days_unit: "日間",
+                calc_guests_label: "プライベートグループ人数",
+                calc_guests_unit: "名様",
+                calc_focus_label: "関心テーマを選択（複数選択可）",
+                focus_halal: "認証ハラール・ガストロノミー",
+                focus_halal_sub: "伝統宮廷料理＆パサマン歴史街道",
+                focus_arch: "ルマ・ガダン伝統エコ建築",
+                focus_arch_sub: "耐震木造技術と伝統工芸の視察",
+                focus_nature: "クリンチ国立公園＆自然散策",
+                focus_nature_sub: "火山湖・茶畑・安全監査済エコトレイル",
+                calc_accom_label: "宿泊グレード（全施設ハラール認証済）",
+                tier_boutique: "ブティック・ヘリテージ",
+                tier_boutique_sub: "清潔で趣のある伝統文化ロッジ",
+                tier_resort: "ラグジュアリー・エコリゾート",
+                tier_resort_sub: "高原パノラマヴィラ＆専用SUV送迎",
+                tier_royal: "プライベート・ロイヤルヴィラ",
+                tier_royal_sub: "完全貸切邸宅・専属シェフ・VIP随行",
+                quote_eyebrow: "リアルタイム概算見積",
+                quote_title: "カスタム旅程サマリー",
+                quote_halal_audit: "ハラール認証・安全監査・日本語公認ガイド",
+                quote_included: "料金に含む",
+                quote_total_label: "パッケージ概算合計",
+                btn_instant_book: "暗号化オンライン予約へ進む",
+                btn_video_consult: "15分無料ビデオ相談を予約する",
+                quote_guarantee: "予約金100%返金保証 • 追加手数料なし"
+            }
+        };
+
+        // 2. CURRENCY RATES (Base: USD)
+        const currencyConfig = {
+            USD: { symbol: "$", rate: 1, decimals: 0 },
+            MYR: { symbol: "RM ", rate: 4.45, decimals: 0 },
+            AED: { symbol: "AED ", rate: 3.67, decimals: 0 },
+        // 6. INTERACTIVE 360° VR MODAL & PANNING LOGIC (Real Wikimedia Commons Photos)
+        const vrSpots = {
+            'rumah-gadang': {
+                title: 'Istano Basa Pagaruyung — 360° Vernacular Architecture',
+                loc: 'Foto Asli: Istano Basa Pagaruyung, Tanah Datar, Sumatera Barat',
+                curator: 'Kurasi: Kantor Gubernur Sumbar & Tim Eko-Arsitektur',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Istano_Rajo_Basa_Pagaruyung.jpg',
+                desc: 'Constructed using mortise-and-tenon timber joinery resting on river stones—engineered to absorb seismic waves without iron nails, paired with royal Minangkabau diplomatic hospitality.'
+            },
+            'bonjol-equator': {
+                title: 'Tugu Khatulistiwa Bonjol (0° Latitude) — 360° View',
+                loc: 'Foto Asli: Tugu Khatulistiwa Bonjol, Kab. Pasaman, Sumatera Barat',
+                curator: 'Kurasi: Kemenag Kab. Pasaman (Halal & Sejarah Islam)',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tugu_khatulistiwa_Bonjol.jpg',
+                desc: 'Stand directly on the 0°00\'00" geographical equator line in Bonjol, Pasaman—surrounded by verified halal culinary hubs and historical Islamic civilization heritage trails.'
+            },
+            'lake-kerinci': {
+                title: 'Danau Kerinci & Bukit Kayangan — 360° Highland Panorama',
+                loc: 'Foto Asli: Danau Kerinci dari Bukit Kayangan, Kab. Kerinci',
+                curator: 'Kurasi: Dinas PUPR Kab. Kerinci (Audit Tata Ruang & Keselamatan)',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Danau_Kerinci_dari_Bukit_Kayangan.jpg',
+                desc: 'Volcanic highland lake surrounded by emerald tea estates and TNKS buffer zones; access roads, slopes, and viewing decks are audited for geological and structural safety.'
+            },
+            'mount-kerinci': {
+                title: 'Gunung Kerinci (3.805 mdpl) & Aro Tea Estate — 360° View',
+                loc: 'Foto Asli: Gunung Kerinci & Perkebunan Teh Kayu Aro, Kab. Kerinci',
+                curator: 'Kurasi: Dinas PUPR Kab. Kerinci (Mitigasi Jalur Eko-Wisata)',
+                img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gunung_kerinci_-_Jambi.jpg',
+                desc: 'Highest volcano in Indonesia overlooking the historic Kayu Aro tea plantation—featuring safety-mapped eco-trails and strict environmental carrying-capacity standards.'
+            }
+        };
+
+        function openVRModal(spotKey) {
+            switchVRSpot(spotKey);
+            document.getElementById('vr-modal').classList.remove('hidden');
+        }
+
+        function switchVRSpot(spotKey) {
+            const spot = vrSpots[spotKey];
+            if (!spot) return;
+            document.getElementById('vr-modal-title').textContent = spot.title;
+            document.getElementById('vr-modal-loc').textContent = spot.loc;
+            document.getElementById('vr-curator-unit').textContent = spot.curator;
+            document.getElementById('panorama-img').src = spot.img;
+            document.getElementById('vr-modal-desc').textContent = spot.desc;
+            state.vrPanPercent = -15;
+            updatePanoramaTransform();
+        }
+
+        function panVR(delta) {
+            state.vrPanPercent = Math.max(-35, Math.min(0, state.vrPanPercent + delta));
+            updatePanoramaTransform();
+        }
+
+        function updatePanoramaTransform() {
+            document.getElementById('panorama-img').style.transform = `translateX(${state.vrPanPercent}%)`;
+            // Update simulated 360° compass heading (0° - 360°)
+            const heading = Math.round(((state.vrPanPercent + 35) / 35) * 360);
+            const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+            const dirLabel = dirs[Math.round(heading / 45) % 8];
+            const bearingEl = document.getElementById('vr-compass-bearing');
+            if (bearingEl) {
+                bearingEl.textContent = `HDG ${String(heading).padStart(3, '0')}° ${dirLabel} • 360° VIEW`;
+            }
+        }
+
+        document.querySelectorAll('.focus-checkbox').forEach(cb => {
+            cb.addEventListener('change', () => {
+                let sum = 0;
+                let count = 0;
+                document.querySelectorAll('.focus-checkbox:checked').forEach(checked => {
+                    sum += parseInt(checked.dataset.cost, 10);
+                    count++;
+                });
+                state.focusTotalPerDay = sum;
+                state.focusCount = count;
+                recalculateJourney();
+            });
+        });
+
+        document.querySelectorAll('.accom-radio').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                state.accomRate = parseInt(e.target.dataset.rate, 10);
+                const labelMap = {
+                    boutique: 'Boutique Heritage',
+                    resort: 'Luxury Eco-Resort',
+                    royal: 'Private Royal Villa'
+                };
+                state.accomName = labelMap[e.target.value];
+                recalculateJourney();
+            });
+        });
+
+        function recalculateJourney() {
+            // Calculate USD Base Costs
+            // Room sharing factor: 2 guests per room
+            const roomsNeeded = Math.ceil(state.guests / 2);
+            const accomUSD = state.accomRate * roomsNeeded * state.days;
+            const focusUSD = state.focusTotalPerDay * state.guests * state.days;
+            const totalUSD = accomUSD + focusUSD;
+            const perPersonUSD = Math.round(totalUSD / state.guests);
+
+            // Update DOM
+            document.getElementById('summary-accom-text').textContent =
+                `${state.accomName} (${state.days}D × ${state.guests} Pax)`;
+            document.getElementById('cost-accom').textContent = formatMoney(accomUSD);
+
+            document.getElementById('summary-focus-text').textContent =
+                `Curated Modules (${state.focusCount} Selected)`;
+            document.getElementById('cost-focus').textContent = formatMoney(focusUSD);
+
+            document.getElementById('total-price-display').textContent = formatMoney(totalUSD);
+            document.getElementById('per-person-display').textContent =
+                `(${formatMoney(perPersonUSD)} / person)`;
+
+            // Sync Booking Modal Summary
+            document.getElementById('modal-booking-summary').textContent =
+                `${state.days} Days • ${state.guests} Travelers • ${state.accomName}`;
+            document.getElementById('modal-booking-price').textContent = formatMoney(totalUSD);
+        }
+
+        // 6. INTERACTIVE 360° VR MODAL & PANNING LOGIC
+        const vrSpots = {
+            'rumah-gadang': {
+                title: 'Rumah Gadang 360° Vernacular Interior',
+                loc: 'West Sumatra Heritage Corridor',
+                img: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1800&q=85',
+                desc: 'Constructed using mortise-and-tenon timber joinery resting on river stones—engineered to absorb seismic waves without iron nails.'
+            },
+            'bonjol-equator': {
+                title: 'Bonjol 0° Equator & Islamic Heritage Site',
+                loc: 'Pasaman Regency, West Sumatra',
+                img: 'https://images.unsplash.com/photo-1555109307-f7d9da25c244?auto=format&fit=crop&w=1800&q=85',
+                desc: 'Stand directly on the 0°00\'00" geographical equator line with certified halal culinary hubs and historical Islamic civilization archives.'
+            },
+            'lake-kerinci': {
+                title: 'Lake Kerinci & TNKS Highland Sanctuary',
+                loc: 'Kerinci Regency, Jambi-Sumatra Border',
+                img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=85',
+                desc: 'Volcanic highland lake surrounded by emerald tea estates; access routes and viewing decks are audited for geological and structural safety.'
+            }
+        };
+
+        function openVRModal(spotKey) {
+            switchVRSpot(spotKey);
+            document.getElementById('vr-modal').classList.remove('hidden');
+        }
+
+        function switchVRSpot(spotKey) {
+            const spot = vrSpots[spotKey];
+            if (!spot) return;
+            document.getElementById('vr-modal-title').textContent = spot.title;
+            document.getElementById('vr-modal-loc').textContent = spot.loc;
+            document.getElementById('panorama-img').src = spot.img;
+            document.getElementById('vr-modal-desc').textContent = spot.desc;
+            state.vrPanPercent = -15;
+            updatePanoramaTransform();
+        }
+
+        function panVR(delta) {
+            state.vrPanPercent = Math.max(-35, Math.min(0, state.vrPanPercent + delta));
+            updatePanoramaTransform();
+        }
+
+        function updatePanoramaTransform() {
+            document.getElementById('panorama-img').style.transform = `translateX(${state.vrPanPercent}%)`;
+        }
+
+        // Mouse & Touch Drag for 360° Panorama
+        const panoContainer = document.getElementById('panorama-container');
+        let isDragging = false;
+        let startX = 0;
+
+        panoContainer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        panoContainer.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const diff = (e.clientX - startX) * 0.05;
+            startX = e.clientX;
+            panVR(diff);
+        });
+
+        panoContainer.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+        }, { passive: true });
+        panoContainer.addEventListener('touchend', () => { isDragging = false; });
+        panoContainer.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const diff = (e.touches[0].clientX - startX) * 0.06;
+            startX = e.touches[0].clientX;
+            panVR(diff);
+        }, { passive: true });
+
+        // 7. MODAL HELPERS & FORM SUBMISSIONS
+        function openBookingModal() {
+            recalculateJourney();
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+
+        function openConsultModal() {
+            document.getElementById('consult-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            closeModal('booking-modal');
+            showToast(
+                'Pro-Forma Itinerary Generated',
+                'Your encrypted reservation request and Halal & Geo-Safety dossier have been dispatched to your email.'
+            );
+        }
+
+        function handleConsultSubmit(e) {
+            e.preventDefault();
+            closeModal('consult-modal');
+            showToast(
+                '15-Min Video Consult Scheduled',
+                'Our multilingual travel curator will send your private Zoom/WhatsApp video link shortly.'
+            );
+        }
+
+        // Initial Calculation on Load
+        recalculateJourney();
+    </script>
+
+    <script>
+        (() => {
+            const state = {
+                days: 5,
+                guests: 2,
+                accomRate: 240,
+                accomName: 'Luxury Eco-Resort',
+                focusTotalPerDay: 0,
+                focusCount: 0,
+                currency: 'USD',
+                vrPanPercent: -15
+            };
+
+            const currencyConfig = {
+                USD: { symbol: '$', rate: 1, decimals: 0 },
+                MYR: { symbol: 'RM ', rate: 4.45, decimals: 0 },
+                AED: { symbol: 'AED ', rate: 3.67, decimals: 0 },
+                JPY: { symbol: '¥', rate: 149.5, decimals: 0 }
+            };
+
+            const vrSpots = {
+                'rumah-gadang': {
+                    title: 'Istano Basa Pagaruyung — 360° Vernacular Architecture',
+                    loc: 'Foto Asli: Istano Basa Pagaruyung, Tanah Datar, Sumatera Barat',
+                    curator: 'Kurasi: Kantor Gubernur Sumbar & Tim Eko-Arsitektur',
+                    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Istano_Rajo_Basa_Pagaruyung.jpg',
+                    desc: 'Mortise-and-tenon timber joinery rests on river stones, creating a seismic-responsive traditional architecture.'
+                },
+                'bonjol-equator': {
+                    title: 'Tugu Khatulistiwa Bonjol — 360° View',
+                    loc: 'Kabupaten Pasaman, Sumatera Barat',
+                    curator: 'Kurasi: Kemenag Kab. Pasaman',
+                    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tugu_khatulistiwa_Bonjol.jpg',
+                    desc: 'Stand on the 0° latitude line and explore Pasaman’s verified halal culinary and Islamic heritage trails.'
+                },
+                'lake-kerinci': {
+                    title: 'Danau Kerinci — 360° Highland Panorama',
+                    loc: 'Kabupaten Kerinci, Jambi',
+                    curator: 'Kurasi: Dinas PUPR Kab. Kerinci',
+                    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Danau_Kerinci_dari_Bukit_Kayangan.jpg',
+                    desc: 'A volcanic lake framed by tea estates and TNKS buffer zones, with safety-audited access routes.'
+                },
+                'mount-kerinci': {
+                    title: 'Gunung Kerinci — 360° View',
+                    loc: 'Kabupaten Kerinci, Jambi',
+                    curator: 'Kurasi: Dinas PUPR Kab. Kerinci',
+                    img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gunung_kerinci_-_Jambi.jpg',
+                    desc: 'Indonesia’s highest volcano overlooks the historic Kayu Aro tea plantation and eco-trails.'
+                }
+            };
+
+            function formatMoney(usd) {
+                const config = currencyConfig[state.currency];
+                const value = usd * config.rate;
+                return `${config.symbol}${Math.round(value).toLocaleString('en-US')}`;
+            }
+
+            function recalculateJourney() {
+                const roomsNeeded = Math.ceil(state.guests / 2);
+                const accomUSD = state.accomRate * roomsNeeded * state.days;
+                const focusUSD = state.focusTotalPerDay * state.guests * state.days;
+                const totalUSD = accomUSD + focusUSD;
+                const perPersonUSD = Math.round(totalUSD / state.guests);
+
+                document.getElementById('duration-display').textContent = state.days;
+                document.getElementById('guests-display').textContent = state.guests;
+                document.getElementById('summary-accom-text').textContent =
+                    `${state.accomName} (${state.days}D × ${state.guests} Pax)`;
+                document.getElementById('cost-accom').textContent = formatMoney(accomUSD);
+                document.getElementById('summary-focus-text').textContent =
+                    `Curated Modules (${state.focusCount} Selected)`;
+                document.getElementById('cost-focus').textContent = formatMoney(focusUSD);
+                document.getElementById('total-price-display').textContent = formatMoney(totalUSD);
+                document.getElementById('per-person-display').textContent =
+                    `(${formatMoney(perPersonUSD)} / person)`;
+                document.getElementById('active-currency-pill').textContent = state.currency;
+                document.getElementById('modal-booking-summary').textContent =
+                    `${state.days} Days • ${state.guests} Travelers • ${state.accomName}`;
+                document.getElementById('modal-booking-price').textContent = formatMoney(totalUSD);
+            }
+
+            window.adjustGuests = delta => {
+                state.guests = Math.max(1, Math.min(12, state.guests + delta));
+                recalculateJourney();
+            };
+
+            window.openVRModal = spotKey => {
+                window.switchVRSpot(spotKey);
+                document.getElementById('vr-modal').classList.remove('hidden');
+            };
+
+            window.switchVRSpot = spotKey => {
+                const spot = vrSpots[spotKey];
+                if (!spot) return;
+                document.getElementById('vr-modal-title').textContent = spot.title;
+                document.getElementById('vr-modal-loc').textContent = spot.loc;
+                document.getElementById('vr-curator-unit').textContent = spot.curator;
+                document.getElementById('panorama-img').src = spot.img;
+                document.getElementById('vr-modal-desc').textContent = spot.desc;
+                state.vrPanPercent = -15;
+                window.panVR(0);
+            };
+
+            window.panVR = delta => {
+                state.vrPanPercent = Math.max(-35, Math.min(0, state.vrPanPercent + delta));
+                document.getElementById('panorama-img').style.transform =
+                    `translateX(${state.vrPanPercent}%)`;
+                const heading = Math.round(((state.vrPanPercent + 35) / 35) * 360);
+                const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+                const dir = dirs[Math.round(heading / 45) % 8];
+                document.getElementById('vr-compass-bearing').textContent =
+                    `HDG ${String(heading).padStart(3, '0')}° ${dir} • 360° VIEW`;
+            };
+
+            window.openBookingModal = () => {
+                recalculateJourney();
+                document.getElementById('booking-modal').classList.remove('hidden');
+            };
+
+            window.openConsultModal = () => {
+                document.getElementById('consult-modal').classList.remove('hidden');
+            };
+
+            window.closeModal = id => {
+                document.getElementById(id).classList.add('hidden');
+            };
+
+            window.showToast = (title, message) => {
+                document.getElementById('toast-title').textContent = title;
+                document.getElementById('toast-message').textContent = message;
+                const toast = document.getElementById('toast-notification');
+                toast.classList.remove('hidden');
+                window.setTimeout(() => toast.classList.add('hidden'), 5000);
+            };
+
+            window.handleBookingSubmit = event => {
+                event.preventDefault();
+                closeModal('booking-modal');
+                showToast('Reservation Prepared', 'Your encrypted itinerary request is ready for confirmation.');
+            };
+
+            window.handleConsultSubmit = event => {
+                event.preventDefault();
+                closeModal('consult-modal');
+                showToast('Consultation Requested', 'Our multilingual travel curator will contact you shortly.');
+            };
+
+            const durationSlider = document.getElementById('duration-slider');
+            durationSlider?.addEventListener('input', event => {
+                state.days = parseInt(event.target.value, 10);
+                recalculateJourney();
+            });
+
+            document.querySelectorAll('.focus-checkbox').forEach(check => {
+                check.addEventListener('change', () => {
+                    let cost = 0;
+                    let count = 0;
+                    document.querySelectorAll('.focus-checkbox:checked').forEach(selected => {
+                        cost += parseInt(selected.dataset.cost, 10);
+                        count++;
+                    });
+                    state.focusTotalPerDay = cost;
+                    state.focusCount = count;
+                    recalculateJourney();
+                });
+            });
+
+            document.querySelectorAll('.accom-radio').forEach(radio => {
+                radio.addEventListener('change', event => {
+                    state.accomRate = parseInt(event.target.dataset.rate, 10);
+                    const names = {
+                        boutique: 'Boutique Heritage',
+                        resort: 'Luxury Eco-Resort',
+                        royal: 'Private Royal Villa'
+                    };
+                    state.accomName = names[event.target.value];
+                    recalculateJourney();
+                });
+            });
+
+            document.getElementById('currency-selector')?.addEventListener('change', event => {
+                state.currency = event.target.value;
+                recalculateJourney();
+            });
+
+            document.getElementById('language-selector')?.addEventListener('change', event => {
+                document.documentElement.dir = event.target.value === 'ar' ? 'rtl' : 'ltr';
+                document.documentElement.lang = event.target.value;
+            });
+
+            const panorama = document.getElementById('panorama-container');
+            let dragging = false;
+            let startX = 0;
+
+            panorama?.addEventListener('mousedown', event => {
+                dragging = true;
+                startX = event.clientX;
+            });
+            window.addEventListener('mouseup', () => dragging = false);
+            panorama?.addEventListener('mousemove', event => {
+                if (!dragging) return;
+                window.panVR((event.clientX - startX) * 0.05);
+                startX = event.clientX;
+            });
+            panorama?.addEventListener('touchstart', event => {
+                dragging = true;
+                startX = event.touches[0].clientX;
+            }, { passive: true });
+            panorama?.addEventListener('touchend', () => dragging = false);
+            panorama?.addEventListener('touchmove', event => {
+                if (!dragging) return;
+                window.panVR((event.touches[0].clientX - startX) * 0.06);
+                startX = event.touches[0].clientX;
+            }, { passive: true });
+
+            document.querySelectorAll('.focus-checkbox:checked').forEach(selected => {
+                state.focusTotalPerDay += parseInt(selected.dataset.cost, 10);
+                state.focusCount++;
+            });
+            if (window.lucide) window.lucide.createIcons();
+            recalculateJourney();
+        })();
+    </script>
+</body>
+</html>
